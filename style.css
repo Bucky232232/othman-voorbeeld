@@ -412,7 +412,7 @@ h2 em{color:var(--rood)}
 @media (max-width:640px){.kop .logo{font-size:29px}.kop .logo-onder{font-size:7.6px;letter-spacing:.26em}}
 /* v8 fixes */
 .held h1{font-size:clamp(64px,6.3vw,116px)}
-.held-tekst{padding-right:96px}
+.held-tekst{padding-right:56px}
 .werk-grid{grid-template-columns:1.3fr 1fr 1fr}
 .w-hoog{grid-row:span 2}
 .contact-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px}
