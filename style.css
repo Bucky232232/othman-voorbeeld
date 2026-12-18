@@ -611,3 +611,9 @@ html{scrollbar-color:var(--goud) var(--papier)}
 .held-onderschrift{border-radius:6px}
 @media (max-width:960px){.held-beeld{border-radius:0 0 var(--hoek) var(--hoek)}:root{--hoek:16px}}
 @media (min-width:961px){.paal-glas{height:36em}}
+/* Openingsfoto: kleiner, rondom afgerond (v48) */
+@media (min-width:961px){
+  .held{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center}
+  .held-beeld{border-radius:28px;margin:28px var(--rand) 28px 0;height:calc(100% - 56px);min-height:560px;box-shadow:0 30px 60px -20px rgba(20,17,14,.35)}
+}
+@media (max-width:960px){.held-beeld{margin:12px 12px 0;border-radius:20px}}
