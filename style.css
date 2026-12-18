@@ -617,3 +617,48 @@ html{scrollbar-color:var(--goud) var(--papier)}
   .held-beeld{border-radius:28px;margin:28px var(--rand) 28px 0;height:calc(100% - 56px);min-height:560px;box-shadow:0 30px 60px -20px rgba(20,17,14,.35)}
 }
 @media (max-width:960px){.held-beeld{margin:12px 12px 0;border-radius:20px}}
+/* Othman in de opening, kleinere foto, kleinere paal (v49) */
+.held-beeld img{object-position:62% 40%}
+@media (min-width:961px){
+  .held{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+  .held-beeld{justify-self:end;width:min(100%,440px);height:min(600px,calc(100% - 80px));min-height:520px;margin:40px var(--rand) 40px 0}
+  .paal{font-size:6px;right:14px}
+  .paal-glas{height:24em}
+}
+@media (max-width:960px){.held-beeld{height:min(56vh,520px)}.paal{font-size:5px}.paal-glas{height:20em}}
+@media (max-width:640px){.held-beeld{height:min(58vh,480px);min-height:340px}.paal{font-size:4px}}
+/* Prijzen: vervaagde foto van de zaak erdoorheen */
+#prijzen{position:relative;isolation:isolate;overflow:hidden}
+#prijzen::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/zaak-avond.jpg) center 45%/cover no-repeat;opacity:.16;filter:grayscale(.6) contrast(1.1);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 25%,#000 70%,transparent 100%)}
+/* Paal naast de foto, rechts (v50) */
+.held{position:relative}
+.hk-extra{display:inline-flex;align-items:center;gap:10px}
+@media (min-width:961px){
+  .held-beeld{margin-right:calc(var(--rand) + 52px)}
+  .held>.paal{right:calc(var(--rand) - 4px);top:50%;transform:translateY(-50%);font-size:7px}
+  .held>.paal .paal-glas{height:30em}
+}
+@media (max-width:960px){
+  .held-beeld{margin:12px 52px 0 12px}
+  .held>.paal{right:12px;top:calc(12px + min(28vh,260px));transform:translateY(-50%);font-size:5px}
+  .held>.paal .paal-glas{height:32em}
+}
+@media (max-width:640px){
+  .held-beeld{margin:10px 44px 0 10px}
+  .held>.paal{right:9px;top:calc(10px + min(29vh,240px));font-size:4.2px}
+  .hk-extra{display:none}
+}
+/* ===== Over ons (v51) ===== */
+.over-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.over-foto{position:relative;display:block;padding:0;border:0;cursor:pointer;aspect-ratio:4/5;border-radius:var(--hoek);overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);box-shadow:0 34px 70px -28px rgba(20,17,14,.45);background:var(--inkt)}
+.over-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1.2s var(--ease)}
+.over-foto:hover img{transform:scale(1.04)}
+.over-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,11,8,.75));pointer-events:none}
+.over-naam{position:absolute;z-index:1;left:26px;bottom:22px;color:var(--papier);font:900 44px/1 var(--kop);text-transform:uppercase;text-align:left}
+.over-naam small{display:block;margin-top:8px;font:700 10.5px/1 var(--tekst);letter-spacing:.24em;color:var(--goud-licht)}
+.over-tekst h2{margin-bottom:28px}
+.over-lead{font-size:clamp(20px,1.7vw,24px);line-height:1.5;color:var(--inkt);margin-bottom:18px}
+.over-tekst p{max-width:54ch;color:var(--grijs,#5b544c);line-height:1.75;margin-bottom:14px}
+.over-sign{font:900 46px/1 var(--kop) !important;text-transform:uppercase;color:var(--goud-donker) !important;margin:26px 0 10px !important;letter-spacing:.02em}
+@media (max-width:960px){.over-in{grid-template-columns:1fr;gap:36px}.over-foto{max-width:520px;aspect-ratio:4/4.4}}
+@media (max-width:640px){.over-naam{font-size:34px;left:18px;bottom:16px}}
