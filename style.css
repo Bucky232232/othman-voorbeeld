@@ -592,3 +592,22 @@ html{scrollbar-color:var(--goud) var(--papier)}
 @keyframes paalGlas{from{background-position:0 0}to{background-position:0 -3.4641em}}
 .paal-kap,.paal-ring,.paal-voet,.paal-bol{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.paal-glas{animation:none}}
+/* Paal langer, tegen de rechterrand (v46) */
+.paal{right:18px}
+.paal-glas{height:27em}
+@media (max-width:960px){.paal{right:12px;top:18px}.paal-glas{height:24em}}
+@media (max-width:640px){.paal{right:8px;top:12px}.paal-glas{height:22em}}
+/* Foto's mooi afgerond */
+:root{--hoek:22px}
+.held-beeld{border-radius:var(--hoek) 0 0 var(--hoek);overflow:hidden}
+.werk-foto,.werk-video{border-radius:var(--hoek);overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.werk-foto img,.werk-video video{border-radius:inherit}
+.pb-duim{border-radius:8px}
+.venster-doos{border-radius:var(--hoek)}
+.alleen-foto .venster-doos{border-radius:0}
+.alleen-foto .venster-beeld img{border-radius:16px}
+.v-duim{border-radius:8px}
+.werk-foto span,.werk-video span{border-radius:6px}
+.held-onderschrift{border-radius:6px}
+@media (max-width:960px){.held-beeld{border-radius:0 0 var(--hoek) var(--hoek)}:root{--hoek:16px}}
+@media (min-width:961px){.paal-glas{height:36em}}
