@@ -389,10 +389,10 @@
     var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
     lijn.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
     var open = menu && menu.classList.contains("open");
-    if (!open && y > 500 && y > vorige + 4) kop.classList.add("verstopt");
+    
     if (y < vorige - 4 || y < 500 || open) kop.classList.remove("verstopt");
     vorige = y;
-    if (anim && heldImg && y < window.innerHeight * 1.2) heldImg.style.setProperty("--py", (y * 0.12).toFixed(1) + "px");
+    
     tik = false;
   }
   window.addEventListener("scroll", function () { if (!tik) { tik = true; requestAnimationFrame(opScroll); } }, { passive: true });

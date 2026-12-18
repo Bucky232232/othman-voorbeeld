@@ -567,3 +567,8 @@ html{scrollbar-color:var(--goud) var(--papier)}
   .boek-stappen li:not(.actief) span{font-size:11px}
 }
 @media (max-width:960px){.alleen-foto .venster-achter{background:#0a0806}}
+/* Rustiger: geen haperingen (v43) */
+.held-beeld img{position:absolute;left:0;top:0;height:100%;translate:none !important}
+.kop.verstopt{transform:none}
+.anim .reveal{filter:none !important;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.feiten b,.cijfer{font-variant-numeric:tabular-nums}
