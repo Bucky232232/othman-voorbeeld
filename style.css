@@ -572,3 +572,23 @@ html{scrollbar-color:var(--goud) var(--papier)}
 .kop.verstopt{transform:none}
 .anim .reveal{filter:none !important;transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .feiten b,.cijfer{font-variant-numeric:tabular-nums}
+/* ===== Barberpaal, realistisch (v44) ===== */
+.paal{position:absolute;z-index:2;right:46px;top:50%;transform:translateY(-50%);font-size:10px;width:4.8em;display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.paal-bol{width:2em;height:2em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0,#f2f2f3 10%,#b8bac0 40%,#6b6e74 72%,#2a2b2e 100%);position:relative;z-index:1}
+.paal-kap{width:4.4em;height:2.4em;margin-top:-.35em;border-radius:2.2em 2.2em .25em .25em/1.8em 1.8em .25em .25em;background:linear-gradient(90deg,#2b2c2f 0,#7d8086 14%,#e6e7e9 30%,#fff 36%,#b4b7bc 52%,#6a6d72 72%,#3a3b3f 88%,#1d1e20 100%)}
+.paal-onder{margin-top:0;border-radius:.25em .25em 2.2em 2.2em/.25em .25em 1.8em 1.8em}
+.paal-ring{width:4.8em;height:.65em;border-radius:.15em;background:linear-gradient(90deg,#232427 0,#8a8d92 15%,#f4f4f5 32%,#fff 37%,#a9acb1 55%,#55585d 78%,#1b1c1e 100%);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.paal-voet{width:1.6em;height:.9em;margin-top:-.1em;border-radius:0 0 .8em .8em;background:linear-gradient(90deg,#2b2c2f,#d9dadd 35%,#7d8086 70%,#1d1e20)}
+.paal-glas{position:relative;width:3.8em;height:17em;overflow:hidden;background:#f5f3ee}
+.paal-strepen{position:absolute;left:0;right:0;top:-4em;height:calc(100% + 8em);background:repeating-linear-gradient(150deg,#b3121c 0 .75em,#f8f6f1 .75em 1.5em,#1d3b8b 1.5em 2.25em,#f8f6f1 2.25em 3em);animation:paalDraai 2.6s linear infinite}
+@keyframes paalDraai{to{transform:translateY(-3.4641em)}}
+.paal-glas::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.08) 14%,rgba(255,255,255,0) 22%,rgba(255,255,255,.7) 30%,rgba(255,255,255,.15) 38%,rgba(255,255,255,0) 50%,rgba(0,0,0,.06) 68%,rgba(0,0,0,.45) 100%)}
+.paal-glas::before{content:"";position:absolute;z-index:1;top:0;bottom:0;right:22%;width:6%;background:rgba(255,255,255,.28);filter:blur(1px)}
+@media (prefers-reduced-motion:reduce){.paal-strepen{animation:none}}
+@media (max-width:960px){.paal{right:22px;top:24px;transform:none;font-size:7px}}
+@media (max-width:640px){.paal{right:14px;top:16px;font-size:5.5px}}
+.paal-strepen{display:none}
+.paal-glas{-webkit-clip-path:inset(0);clip-path:inset(0);background:repeating-linear-gradient(150deg,#b3121c 0 .75em,#f8f6f1 .75em 1.5em,#1d3b8b 1.5em 2.25em,#f8f6f1 2.25em 3em);background-size:100% 100%;animation:paalGlas 2.6s linear infinite}
+@keyframes paalGlas{from{background-position:0 0}to{background-position:0 -3.4641em}}
+.paal-kap,.paal-ring,.paal-voet,.paal-bol{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.paal-glas{animation:none}}
