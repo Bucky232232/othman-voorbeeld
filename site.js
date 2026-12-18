@@ -325,3 +325,89 @@
   var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld);
   document.head.appendChild(s);
 })();
+
+/* ===== Afwerking: effecten (v10) ===== */
+(function () {
+  var html = document.documentElement, anim = html.classList.contains("anim");
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* Koppen woord voor woord */
+  if (anim) {
+    $$(".reveal h2").forEach(function (h) {
+      if (h.dataset.gesplitst) return; h.dataset.gesplitst = "1";
+      var i = 0;
+      (function loop(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(" ")); return; }
+              var o = document.createElement("span"); o.className = "w";
+              var b = document.createElement("span"); b.textContent = w; b.style.setProperty("--i", i++);
+              o.appendChild(b); frag.appendChild(o);
+            });
+            node.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== "SMALL") loop(n);
+        });
+      })(h);
+    });
+  }
+
+  /* Cijfers tellen op */
+  function tel(el, doel, dec, duur) {
+    var t0 = null, txt = el.firstChild;
+    function stap(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / duur), e = 1 - Math.pow(1 - p, 3);
+      txt.nodeValue = (doel * e).toFixed(dec).replace(".", ",");
+      if (p < 1) requestAnimationFrame(stap);
+    }
+    requestAnimationFrame(stap);
+  }
+  if (anim && "IntersectionObserver" in window) {
+    var tellers = $$(".feiten b, .cijfer").filter(function (el) {
+      return el.firstChild && el.firstChild.nodeType === 3 && /^\d+(,\d+)?$/.test(el.firstChild.nodeValue.trim());
+    });
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) return; io.unobserve(it.target);
+        var v = it.target.firstChild.nodeValue.trim(), dec = v.indexOf(",") > -1 ? 1 : 0;
+        tel(it.target, parseFloat(v.replace(",", ".")), dec, v.length > 3 ? 1600 : 1400);
+      });
+    }, { threshold: .6 });
+    tellers.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Voortgangslijn, menu verbergen bij omlaag scrollen, diepte in hoofdfoto */
+  var kop = $("#kop"), lijn = document.createElement("span");
+  lijn.className = "voortgang"; lijn.setAttribute("aria-hidden", "true"); kop.appendChild(lijn);
+  var vorige = window.scrollY, heldImg = $(".held-beeld img"), menu = $("#menu"), tik = false;
+  function opScroll() {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    lijn.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    var open = menu && menu.classList.contains("open");
+    if (!open && y > 500 && y > vorige + 4) kop.classList.add("verstopt");
+    if (y < vorige - 4 || y < 500 || open) kop.classList.remove("verstopt");
+    vorige = y;
+    if (anim && heldImg && y < window.innerHeight * 1.2) heldImg.style.setProperty("--py", (y * 0.12).toFixed(1) + "px");
+    tik = false;
+  }
+  window.addEventListener("scroll", function () { if (!tik) { tik = true; requestAnimationFrame(opScroll); } }, { passive: true });
+  opScroll();
+
+  /* Foto's zacht laten verschijnen als ze geladen zijn */
+  $$("img[loading=lazy]").forEach(function (img) {
+    if (img.complete) return;
+    img.classList.add("laadt");
+    img.addEventListener("load", function () { img.classList.remove("laadt"); });
+  });
+
+  /* Venster: zachte overgang tussen foto's */
+  var vf = $("#vFoto");
+  if (vf && "MutationObserver" in window) {
+    new MutationObserver(function () { vf.classList.remove("wissel"); void vf.offsetWidth; vf.classList.add("wissel"); })
+      .observe(vf, { attributes: true, attributeFilter: ["src"] });
+  }
+})();
