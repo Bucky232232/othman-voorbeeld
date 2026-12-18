@@ -101,7 +101,8 @@
       $("#vTitel").textContent = x.naam;
       $("#vMeta").textContent = euro(x.prijs) + "  ·  " + x.duur + " min" + (Z.prijzenVoorbeeld ? "  ·  voorbeeldprijs" : "");
       $("#vUitleg").textContent = x.tekst;
-    } else { $("#vTitel").textContent = "Ons werk"; $("#vMeta").textContent = ""; $("#vUitleg").textContent = ""; }
+    } else { $("#vTitel").textContent = "Uit de stoel"; $("#vMeta").textContent = ""; $("#vUitleg").textContent = ""; }
+    $("#vReserveer").textContent = heeft ? "Reserveer deze" : "Reserveer je stoel";
     $("#vDuimen").innerHTML = lijst.map(function (f, j) { return '<button type="button" class="v-duim" data-j="' + j + '" aria-label="Foto ' + (j + 1) + '"><img src="img/' + f + '.jpg" alt=""></button>'; }).join("");
     var meer = lijst.length > 1; $("#vVorige").hidden = !meer; $("#vVolgende").hidden = !meer;
     vToon(start || 0);

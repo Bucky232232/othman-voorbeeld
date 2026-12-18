@@ -533,3 +533,37 @@ html{scrollbar-color:var(--goud) var(--papier)}
 .held-beeld::after,.werk-foto::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(14,11,8,.38) 100%)}
 .werk-foto::before{z-index:1}
 .werk-foto span,.werk-video span{z-index:2}
+/* Fotovenster in galerijmodus: groot beeld, zoals een museumlicht */
+.alleen-foto .venster-achter{background:rgba(10,8,6,.94)}
+.alleen-foto .venster-doos{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;width:min(1180px,100%);height:calc(100vh - 48px);background:transparent;box-shadow:none;overflow:visible}
+.alleen-foto .venster-beeld{background:transparent;display:flex;align-items:center;justify-content:center;min-height:0}
+.alleen-foto .venster-beeld img{width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.alleen-foto .venster-tekst{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"onder duimen knop" "titel duimen knop";align-items:center;column-gap:28px;row-gap:4px;padding:22px 0 0;background:transparent;overflow:visible}
+.alleen-foto #vOnder{grid-area:onder;color:var(--goud-licht)}
+.alleen-foto #vTitel{grid-area:titel;font-size:30px;color:var(--papier)}
+.alleen-foto .v-duimen{grid-area:duimen;justify-content:center;margin:0}
+.alleen-foto #vReserveer{grid-area:knop;display:inline-flex}
+.alleen-foto .v-duim[aria-current="true"],.alleen-foto .v-duim:hover{border-color:var(--goud-licht)}
+.alleen-foto .venster-x{top:0;right:0;background:rgba(255,255,255,.12);color:#fff}
+.alleen-foto .v-pijl{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.alleen-foto .v-vorige{left:-70px}.alleen-foto .v-volgende{right:-70px}
+.alleen-foto .v-teller{left:50%;transform:translateX(-50%);bottom:-2px;background:none;color:rgba(255,255,255,.55)}
+@media (max-width:1340px){.alleen-foto .v-vorige{left:10px}.alleen-foto .v-volgende{right:10px}}
+@media (max-width:960px){
+  .alleen-foto .venster{padding:0}
+  .alleen-foto .venster-doos{height:100%;padding:60px 0 0}
+  .alleen-foto .venster-tekst{grid-template-columns:1fr;grid-template-areas:"onder" "titel" "duimen" "knop";padding:16px 18px calc(18px + env(safe-area-inset-bottom));row-gap:12px}
+  .alleen-foto .v-duimen{justify-content:flex-start}
+  .alleen-foto .venster-x{top:10px;right:10px}
+}
+/* Telefoon: straatnaam heel houden, stappen compacter */
+@media (max-width:640px){
+  #contact h2{font-size:clamp(40px,11.5vw,64px);white-space:nowrap}
+  .afs-stappen{display:none}
+  .afs-zij{gap:14px}
+  .boek-stappen{gap:10px;flex-wrap:nowrap}
+  .boek-stappen li{font-size:9.5px;letter-spacing:.08em;white-space:nowrap}
+  .boek-stappen li:not(.actief){font-size:0;gap:0}
+  .boek-stappen li:not(.actief) span{font-size:11px}
+}
+@media (max-width:960px){.alleen-foto .venster-achter{background:#0a0806}}
